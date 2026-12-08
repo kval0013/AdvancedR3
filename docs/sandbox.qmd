@@ -1,6 +1,6 @@
 ---
-title: "Draft Quarto document"
-author: "Your Name"
+title: "AdvancedRcourse_Script"
+author: "KSV"
 format: html
 ---
 
@@ -11,6 +11,8 @@ format: html
 #| include: false
 
 library(tidyverse)
+library(dplyr)
+library(stringr)
 ```
 
 Can write normal text here.
