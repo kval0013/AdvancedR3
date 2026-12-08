@@ -4,7 +4,7 @@ author: "KSV"
 format: html
 ---
 
-## Header 1
+## Set-up
 
 ```{r}
 #| label: setup
@@ -13,10 +13,4 @@ format: html
 library(tidyverse)
 library(dplyr)
 library(stringr)
-```
-
-Can write normal text here.
-
-```{r}
-# Code chunk
 ```
