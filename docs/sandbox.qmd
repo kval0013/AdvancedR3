@@ -15,4 +15,4 @@ library(dplyr)
 library(stringr)
 ```
 
-Hvis problemer med usethis::use_usethis() pga. nægtet adgang til intern regionsmappe, da brug: usethis::edit_r_profile(scope = "project") til at justere det til den aktuelle projektmappe. 
+Hvis problemer med usethis::use_usethis() pga. nægtet adgang til intern regionsmappe, da brug i konsolen: usethis::edit_r_profile(scope = "project") til at justere det til den aktuelle projektmappe. 
