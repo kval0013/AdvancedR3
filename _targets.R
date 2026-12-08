@@ -24,6 +24,7 @@ list(
   ),
   tar_quarto(
     name = report,
-    path = "docs/report.qmd" #docs should be an existing folder
+    path = "docs/report.qmd"
   )
 )
+

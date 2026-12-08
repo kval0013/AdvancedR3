@@ -3,18 +3,10 @@ title: "Draft Quarto document"
 author: "Your Name"
 format: html
 ---
+```{r} 
+#| label: Setup
+library(targets)
+tar_config_set(store = here::here("_targets"))
+cv_risk <- tar_read(cv_risk)
 
-## Header 1
-
-```{r}
-#| label: setup
-#| include: false
-
-library(tidyverse)
-```
-
-Can write normal text here.
-
-```{r}
-# Code chunk
 ```
