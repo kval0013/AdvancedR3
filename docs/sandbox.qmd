@@ -31,4 +31,21 @@ cv_risk |>
   pivot_longer(everything()) |>
   group_by(name) |>
   summarise(across(value, list(mean = mean, sd = sd))) #across can do many calculations at once
+
+##Creating the above into a function, we need to define dataframe, type of variable, what to pivot, how to group it and the output to equal the summary
+
+
+#' Descriptive statistics for a table 1
+#'
+#' @param data The dataframe in wide format to run
+#'
+#' @returns A dataframe/tibble with mean and sd for selected variable
+#'
+#table_descriptive_stats <- function(data) {
+#  data |>
+#  dplyr::select(tidyselect::where(is.numeric)) |> 
+#  tidyr::pivot_longer(tidyselect::everything()) |>
+#  dplyr::group_by(name) |>
+#  dplyr::summarise(dplyr::across(value, list(mean = mean, sd = sd)))
+# }
 ```
