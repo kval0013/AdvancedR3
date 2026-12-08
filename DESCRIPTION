@@ -8,3 +8,6 @@ BugReports: https://github.com/kval0013/AdvancedR3/issues
 Imports: 
     fs,
     here
+Suggests: 
+    styler,
+    usethis
