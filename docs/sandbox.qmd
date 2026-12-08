@@ -11,8 +11,24 @@ format: html
 #| include: false
 
 library(tidyverse)
+library(targets) #Targets works in the docs folder, so have to be told to work on this sandbox instead with:
+tar_config_set(store = here::here("_targets"))
 library(dplyr)
 library(stringr)
+library(magrittr)
+cv_risk <- tar_read(cv_risk) #Because cv_risk is in the targets pipeline, we can use tar_read instead of read_csv. tar_read can supposedly read any type of file
 ```
 
-Hvis problemer med usethis::use_usethis() pga. nægtet adgang til intern regionsmappe, da brug i konsolen: usethis::edit_r_profile(scope = "project") til at justere det til den aktuelle projektmappe. 
+Note: Hvis problemer med usethis::use_usethis() pga. nægtet adgang til intern regionsmappe, da brug i konsolen: usethis::edit_r_profile(scope = "project") til at justere det til den aktuelle projektmappe. 
+
+## Making table 1
+```{r}
+tibble(cv_risk)
+names(cv_risk)
+
+cv_risk |> 
+  select(where(is.numeric)) |> 
+  pivot_longer(everything()) |>
+  group_by(name) |>
+  summarise(across(value, list(mean = mean, sd = sd))) #across can do many calculations at once
+```
