@@ -36,7 +36,24 @@ plot_counts <- function(data) {
   data |>
     dplyr::select(tidyselect::where(is.logical)) |>
     tidyr::pivot_longer(tidyselect::everything()) |>
-    ggplot2::ggplot(aes(x = value)) +
-    geom_bar() +
-    facet_wrap(vars(name))
+    dplyr::mutate(
+      name = snakecase::to_sentence_case(name)
+    ) |>
+    ggplot2::ggplot(ggplot2::aes(x = value, fill = value)) +
+    ggplot2::geom_bar() +
+    ggplot2::geom_text(ggplot2::aes(label = ggplot2::after_stat(count)),
+                       stat = "count",
+                         vjust = -0.3) +
+    ggplot2::facet_wrap(ggplot2::vars(name),
+                        axes = "all_x",
+                        axis.labels = "all_x") +
+    ggplot2::scale_x_discrete(labels = c("FALSE" = "No", "TRUE" = "Yes"), drop = FALSE) +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, 0.1))) +
+    ggsci::scale_fill_lancet() +
+    ggplot2::theme_minimal() +
+    ggplot2::theme(legend.position = "none") +
+    ggplot2::labs(
+      x = "Binary value",
+      y = "Count"
+    )
 }

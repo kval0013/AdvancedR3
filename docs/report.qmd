@@ -20,3 +20,11 @@ cv_risk <- tar_read(cv_risk)
 tar_read(table1_descriptive_stats) |>
   knitr::kable()
 ```
+
+## Results: Bar plot counting logical variables cases
+```{r}
+#| label: fig-basic-barplot
+#| fig-cap: "Basic bar plot of counts for different values in logical variables."
+
+tar_read(plotting_counts)
+```

@@ -32,6 +32,10 @@ list(
   tar_target(
     name = table1_descriptive_stats,
     command = table_descriptive_stats(cv_risk)
+  ),
+  tar_target(
+    name = plotting_counts,
+    command = plot_counts(cv_risk)
   )
 )
 
