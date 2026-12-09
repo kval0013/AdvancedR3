@@ -7,9 +7,9 @@
 library(targets)
 library(tarchetypes) # Load other packages as needed.
 
-#tar_option_set(
+# tar_option_set(
 #
-#)
+# )
 # Run the R scripts in the R/ folder with your custom functions. REMEMBER TO ONLY KEEP FUNCTION DOCUMENTS IN THE R-FOLDER
 tar_source()
 # tar_source("other_functions.R") # Source other scripts as needed.
@@ -36,6 +36,9 @@ list(
   tar_target(
     name = plotting_counts,
     command = plot_counts(cv_risk)
+  ),
+  tar_target(
+    name = model_results,
+    command = fit_all_models(cv_risk)
   )
 )
-

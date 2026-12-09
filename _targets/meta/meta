@@ -4,7 +4,10 @@ model|stem|246f6be1d5b916ff|693e4c90d947b5eb|9093afe1744e052f|808688450||t20795.
 data_file|stem|81c48b66a2c359af|60a2c80039c2d770|2c530c1562a7fbd1|-679625259|data/cv-risk.csv|t20784.3537333069s|s55348b|55348|file|local|vector|||0||
 cv_risk|stem|f9506ae248ef069f|7c422b644919eedf|6f4ac9583042cd7c|1068222765||t20795.5742726414s|s15501b|15501|rds|local|vector|||0.96||
 table1_descriptive_stats|stem|2a6cfcaacc42e203|4f5d5bcec6ad9293|9bd261a8529cf7d7|-1029903344||t20796.367501103s|s364b|364|rds|local|vector|||0.93||
-plotting_counts|stem|a96742fbbe1bee36|155c57262df5801b|de6bfe19e4d9cf92|1295756766||t20796.4101395142s|s265775b|265775|rds|local|vector|||1.31||
-report|stem|528d71a1a9f522b2|01726be267478f86|5aa7c458406f3035|787668912|docs/report.html*docs/report.qmd|t20796.4102566657s|s23923b|23923|file|local|vector|||10.1|pakke 'quarto' blev bygget under R version 4.6.2|
-plot_counts|function|f45ed9459161bd95
+plotting_counts|stem|43240f4c8e6b59da|155c57262df5801b|cdb6672d05a2bd6c|1295756766||t20796.58492687s|s270082b|270082|rds|local|vector|||2.02||
+fit_model|function|746adffcb82bd920
+plot_counts|function|9d54a99b7855a801
 table_descriptive_stats|function|80c4690637ef13d1
+fit_all_models|function|6f92f0700b5e5802
+model_results|stem|9be348388b5067f0|853756ae3c7528ef|a17375069b84f99d|-1523611067||t20796.5854886905s|s396b|396|rds|local|vector|||0.03||
+report|stem|528d71a1a9f522b2|01726be267478f86|e015737f65eee5fb|787668912|docs/report.html*docs/report.qmd|t20796.5856215814s|s23923b|23923|file|local|vector|||11.02|pakke 'quarto' blev bygget under R version 4.6.2|

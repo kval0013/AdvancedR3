@@ -162,4 +162,7 @@ fit_all_models <- function(data) {
   purrr::list_rbind() #list_rbind will make the different outputs in two separate tibbles/lists into one tibble to read collectively
 }
 
+names(cv_risk)
+
+fit_all_models(cv_risk)
 ```
