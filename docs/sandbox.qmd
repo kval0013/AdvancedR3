@@ -67,12 +67,48 @@ cv_risk |>
 #' @param data Dataframe with the oligcal variable columns
 #'
 #' @returns A barplot with counts of the different possibilities for all logical #variables in the dataset
-#plot_counts <- function(data) {
+# plot_counts <- function(data) {
 #  data |>
 #    dplyr::select(tidyselect::where(is.logical)) |>
 #    tidyr::pivot_longer(tidyselect::everything()) |>
 #    ggplot2::ggplot(aes(x = value)) +
 #    geom_bar() +
 #    facet_wrap(vars(name))
-#}
+# }
+```
+
+## Creating models for evaluating how score2 and ascvd affects 10 year risk of death from CV-causes or any cause. 
+Model 1 score2_10y variable + outcome_death unadjusted + adjusted
+Model 2 score2_10y variable + outcome_any_cv_event unadjusted + adjusted
+MOdel 3 ascvd_pce_10y + outcome_death unadjusted + adjusted
+Model 4 ascvd_pce_10y + outcome_any_cv_event unadjusted + adjusted
+The function for the one model should function for all of the above.
+
+```{r}
+model <- outcome_death ~ score2_10y
+# str(model)
+# all.vars(model) #shows all variables used in the model.
+
+data_model <- cv_risk
+subset_data_model <- data_model |>
+  select(all.vars(model))
+
+transformed_data <- subset_data_model |>
+  mutate(
+    across(where(is.numeric), \(x) as.vector(scale(x))) # \(x) is used to specify "any column", while as.vector is because scale used to normalize values has a matrix as output which we cannot use.
+  )
+```
+
+```{r}
+fitted_model <- glm(
+  formula = model,
+  data = transformed_data,
+  family = binomial(link = logit)
+)
+
+fitted_model |>
+  broom::tidy(exp = TRUE) |>
+  mutate(
+    model = deparse(model, width.cutoff = 200), .before = everything() # deparse makes a formula into a string so we can add it to the output to ensure correct interpretation of model results if adding multiple models
+  )
 ```
