@@ -29,9 +29,9 @@ table_descriptive_stats <- function(data) {
 
 #' Creating bar plot with counts for logical variables
 #'
-#' @param data Dataframe with the oligcal variable columns
+#' @param data Data frame with the logical variable columns
 #'
-#' @returns A barplot with counts of the different possibilities for all logical variables in the dataset
+#' @returns A bar plot with counts of the different possibilities for all logical variables in the dataset
 plot_counts <- function(data) {
   data |>
     dplyr::select(tidyselect::where(is.logical)) |>
@@ -53,7 +53,7 @@ plot_counts <- function(data) {
     ggplot2::theme_minimal() +
     ggplot2::theme(legend.position = "none") +
     ggplot2::labs(
-      x = "Binary value",
-      y = "Count"
+      x = "Binary values",
+      y = "Counts"
     )
 }
