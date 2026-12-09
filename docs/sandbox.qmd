@@ -103,12 +103,41 @@ transformed_data <- subset_data_model |>
 fitted_model <- glm(
   formula = model,
   data = transformed_data,
-  family = binomial(link = logit)
+  family = binomial(link = logit) |>
+    broom::tidy(exp = TRUE) |>
+    mutate(
+      model = deparse(model, width.cutoff = 200), .before = everything() # deparse makes a formula into a string so we can add it to the output to ensure correct interpretation of model results if adding multiple models
+    )
 )
 
-fitted_model |>
-  broom::tidy(exp = TRUE) |>
-  mutate(
-    model = deparse(model, width.cutoff = 200), .before = everything() # deparse makes a formula into a string so we can add it to the output to ensure correct interpretation of model results if adding multiple models
+## Making the above into a function:
+
+#' Logistic regression model taking an outcome and exposure from same data frame to plot
+#'
+#' @param data Data frame in the targets pipeline (use targets::tar_read(df))
+#' @param model Define the outcome ~ exposure in this format
+#'
+fit_model <- function(data, model) {
+  subset_data_model <- data |>
+    dplyr::select(all.vars(model))
+
+  transformed_data <- subset_data_model |>
+    dplyr::mutate(
+      dplyr::across(tidyselect::where(is.numeric), \(x) as.vector(scale(x)))
+    )
+
+  fitted_model <- stats::glm(
+    formula = model,
+    data = transformed_data,
+    family = binomial(link = logit)
   )
+
+  fitted_model |>
+    broom::tidy(exp = TRUE) |>
+    dplyr::mutate(
+      model = deparse(model, width.cutoff = 200), .before = everything()
+    )
+}
+
+fit_model(targets::tar_read(cv_risk), outcome_death ~ score2_10y)
 ```
