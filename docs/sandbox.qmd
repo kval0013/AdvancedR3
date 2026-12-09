@@ -11,14 +11,12 @@ format: html
 #| include: false
 
 library(tidyverse)
-library(targets) #Targets works in the docs folder, so have to be told to work on this sandbox instead with:
+library(targets) # Targets works in the docs folder, so have to be told to work on this sandbox instead with:
 tar_config_set(store = here::here("_targets"))
 library(dplyr)
 library(stringr)
 library(magrittr)
-cv_risk <- tar_read(cv_risk) #Because cv_risk is in the targets pipeline, we can use tar_read instead of read_csv. tar_read can supposedly read any type of file
-
-source(here)
+cv_risk <- tar_read(cv_risk) # Because cv_risk is in the targets pipeline, we can use tar_read instead of read_csv. tar_read can supposedly read any type of file
 ```
 
 Note: Hvis problemer med usethis::use_usethis() pga. nægtet adgang til intern regionsmappe, da brug i konsolen: usethis::edit_r_profile(scope = "project") til at justere det til den aktuelle projektmappe. 
@@ -28,13 +26,13 @@ Note: Hvis problemer med usethis::use_usethis() pga. nægtet adgang til intern r
 tibble(cv_risk)
 names(cv_risk)
 
-cv_risk |> 
-  select(where(is.numeric)) |> 
+cv_risk |>
+  select(where(is.numeric)) |>
   pivot_longer(everything()) |>
   group_by(name) |>
-  summarise(across(value, list(mean = mean, sd = sd))) #across can do many calculations at once
+  summarise(across(value, list(mean = mean, sd = sd))) # across can do many calculations at once
 
-##Creating the above into a function, we need to define dataframe, type of variable, what to pivot, how to group it and the output to equal the summary
+## Creating the above into a function, we need to define dataframe, type of variable, what to pivot, how to group it and the output to equal the summary
 
 
 #' Descriptive statistics for a table 1
@@ -43,11 +41,38 @@ cv_risk |>
 #'
 #' @returns A dataframe/tibble with mean and sd for selected variable
 #'
-#table_descriptive_stats <- function(data) {
+# table_descriptive_stats <- function(data) {
 #  data |>
-#  dplyr::select(tidyselect::where(is.numeric)) |> 
+#  dplyr::select(tidyselect::where(is.numeric)) |>
 #  tidyr::pivot_longer(tidyselect::everything()) |>
 #  dplyr::group_by(name) |>
 #  dplyr::summarise(dplyr::across(value, list(mean = mean, sd = sd)))
 # }
+```
+
+
+## Plotting counts
+```{r}
+cv_risk |>
+  select(where(is.logical)) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(x = value)) +
+  geom_bar() +
+  facet_wrap(vars(name)) # Telling the ggplot to make bars for all different columns with logical variables based on the column name
+
+# Trying to make a function for the plot so we can add it to the pipeline:
+
+#' Creating bar plot with counts for logical variables
+#'
+#' @param data Dataframe with the oligcal variable columns
+#'
+#' @returns A barplot with counts of the different possibilities for all logical #variables in the dataset
+#plot_counts <- function(data) {
+#  data |>
+#    dplyr::select(tidyselect::where(is.logical)) |>
+#    tidyr::pivot_longer(tidyselect::everything()) |>
+#    ggplot2::ggplot(aes(x = value)) +
+#    geom_bar() +
+#    facet_wrap(vars(name))
+#}
 ```

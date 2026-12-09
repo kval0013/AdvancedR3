@@ -25,3 +25,18 @@ table_descriptive_stats <- function(data) {
     # the table.
     dplyr::select(Variable = name, `Mean SD` = MeanSD)
 }
+
+
+#' Creating bar plot with counts for logical variables
+#'
+#' @param data Dataframe with the oligcal variable columns
+#'
+#' @returns A barplot with counts of the different possibilities for all logical variables in the dataset
+plot_counts <- function(data) {
+  data |>
+    dplyr::select(tidyselect::where(is.logical)) |>
+    tidyr::pivot_longer(tidyselect::everything()) |>
+    ggplot2::ggplot(aes(x = value)) +
+    geom_bar() +
+    facet_wrap(vars(name))
+}
