@@ -7,7 +7,10 @@
 library(targets)
 library(tarchetypes) # Load other packages as needed.
 
-# Run the R scripts in the R/ folder with your custom functions:
+#tar_option_set(
+#
+#)
+# Run the R scripts in the R/ folder with your custom functions. REMEMBER TO ONLY KEEP FUNCTION DOCUMENTS IN THE R-FOLDER
 tar_source()
 # tar_source("other_functions.R") # Source other scripts as needed.
 
@@ -25,6 +28,10 @@ list(
   tar_quarto(
     name = report,
     path = "docs/report.qmd"
+  ),
+  tar_target(
+    name = table1_descriptive_stats,
+    command = table_descriptive_stats(cv_risk)
   )
 )
 

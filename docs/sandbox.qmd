@@ -17,6 +17,8 @@ library(dplyr)
 library(stringr)
 library(magrittr)
 cv_risk <- tar_read(cv_risk) #Because cv_risk is in the targets pipeline, we can use tar_read instead of read_csv. tar_read can supposedly read any type of file
+
+source(here)
 ```
 
 Note: Hvis problemer med usethis::use_usethis() pga. nægtet adgang til intern regionsmappe, da brug i konsolen: usethis::edit_r_profile(scope = "project") til at justere det til den aktuelle projektmappe. 

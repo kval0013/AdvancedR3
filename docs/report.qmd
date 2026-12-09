@@ -5,8 +5,18 @@ format: html
 ---
 ```{r} 
 #| label: Setup
+#| include: false
+#|
 library(targets)
 tar_config_set(store = here::here("_targets"))
 cv_risk <- tar_read(cv_risk)
+```
 
+## Results: Table 1 with descriptive statistics
+```{r}
+#| label: tbl-basic-stats
+#| tbl-cap: "Basic descriptive statistics with mean and SD assuming normal distribution of values."
+
+tar_read(table1_descriptive_stats) |>
+  knitr::kable()
 ```
