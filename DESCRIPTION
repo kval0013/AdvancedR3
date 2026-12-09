@@ -13,6 +13,7 @@ Imports:
     ggsci,
     here,
     knitr,
+    purrr,
     quarto,
     tarchetypes,
     targets,
